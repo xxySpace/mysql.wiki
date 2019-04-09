@@ -1,0 +1,20 @@
+近期在开发过程中进行数据迁移的时候，debug发现代码中的中文入库后变成了乱码“？？？”，于是针对此现象进行了一番研究，最终总结出所有可能的情况以及方案。如下：
+步骤一：
+- IDE编码    
+打开setting->editor->code Style->File Encodings，看IntellJ是否设置的了UTF-8的编码格式。
+步骤二：
+- 服务器中数据库实际编码格式  
+root用户登陆数据库，或者直接在MYSQL客户端查询编码：
+show variables like 'character%';
+character_set_server默认编码格式是latin1，此编码不支持中文，这里需要将此改成utf8。
+步骤三：
+- 修改my.cnf配置文件
+SZXXXXXXXXX:/etc # vim my.cnf
+在文件最后加上
+[mysqld]
+character-set-server=utf8
+保存后重启MySql
+SZXXXXXXXXX:/etc/init.d # service mysql restart
+客户端重新执行
+show variables like 'character%';
+此时character_set_server改为了utf8，再次执行数据查询，中文乱码问题解决。
