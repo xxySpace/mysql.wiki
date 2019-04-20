@@ -1,0 +1,6 @@
+电脑安装MySql时弹出:
+one more product requirements have not been satisified
+解决方案：
+第一，点击no；
+第二，点击execute，正常会弹出安装插件的窗口，安装即可；
+第三，继续next安装。
